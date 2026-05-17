@@ -1,0 +1,45 @@
+waypoint_follower_node:
+  ros__parameters:
+    # TF frames
+    global_frame: map
+    robot_frame: base_link
+
+    # Output command topic
+    cmd_vel_topic: /waypoint_follower/cmd_vel
+
+    # Input topics
+    waypoint_array_topic: /waypoint_follower/waypoints
+    single_goal_topic: /waypoint_follower/goal
+    cancel_topic: /waypoint_follower/cancel
+
+    # Movement command
+    # Positive = forward mode
+    # Negative = reverse mode
+    forward_cmd: 0.64
+    turn_cmd: 0.45
+
+    # Control behavior
+    control_rate_hz: 10.0
+    heading_tolerance_deg: 20.0
+    waypoint_tolerance: 0.50
+    final_goal_tolerance: 0.40
+    stop_pause_sec: 0.50
+
+    # Front LiDAR safety
+    use_scan_safety: true
+    scan_topic: /scan_filtered
+    front_stop_distance: 0.65
+    front_fov_deg: 60.0
+
+    # Lightweight recovery behavior
+    # If front obstacle is detected while moving forward:
+    # stop -> reverse -> turn -> retry same waypoint
+    enable_recovery: true
+    recovery_trigger_delay_sec: 1.00
+    recovery_reverse_sec: 1.45
+    recovery_turn_sec: 1.0
+    recovery_turn_direction: -1.0
+    recovery_cooldown_sec: 2.00
+
+    # Logs
+    log_every_n_cycles: 10

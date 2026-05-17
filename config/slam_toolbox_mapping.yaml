@@ -1,0 +1,24 @@
+slam_toolbox:
+  ros__parameters:
+    mode: mapping
+
+    map_frame: map
+    odom_frame: odom
+    base_frame: base_link
+    scan_topic: /scan_filtered
+
+    throttle_scans: 2
+    minimum_time_interval: 0.15
+
+    restamp_tf: true
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+
+    minimum_travel_distance: 0.05
+    minimum_travel_heading: 0.05
+
+    resolution: 0.05
+    minimum_laser_range: 0.1
+    max_laser_range: 12.0
+
+    debug_logging: true

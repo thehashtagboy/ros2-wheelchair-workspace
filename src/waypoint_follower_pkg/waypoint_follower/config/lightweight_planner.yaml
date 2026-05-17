@@ -1,0 +1,37 @@
+lightweight_planner_node:
+  ros__parameters:
+    # TF frames
+    global_frame: map
+    robot_frame: base_link
+
+    # Topics
+    map_topic: /map
+    goal_topic: /goal_pose
+    waypoint_output_topic: /waypoint_follower/waypoints
+
+    # Debug path for RViz
+    publish_debug_path: true
+    debug_path_topic: /lightweight_planner/path
+
+    # Occupancy grid settings
+    occupancy_threshold: 50
+    treat_unknown_as_occupied: true
+
+    # Initial/default clearance
+    obstacle_inflation_radius_m: 0.65
+
+    # 8-direction movement
+    allow_diagonal: true
+
+    # More waypoints / more detailed following
+    waypoint_spacing_m: 0.65
+    min_turn_angle_deg: 20.0
+    max_waypoints: 2
+
+    # If clicked goal lands slightly on wall/unknown,
+    # planner will search nearby free cell.
+    search_nearest_free_cell: true
+    nearest_free_search_radius_m: 0.50
+
+    # TF timeout
+    tf_lookup_timeout_sec: 0.50
